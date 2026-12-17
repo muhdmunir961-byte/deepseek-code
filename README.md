@@ -1,12 +1,15 @@
 # DeepSeek Code
-         <img width="339" height="440" alt="622440" src="https://github.com/user-attachments/assets/9b30962b-08cd-468e-9bb1-edd354fd0760" />
+
+<p align="center">
+  <img width="339" height="440" alt="DeepSeek Code terminal interface" src="https://github.com/user-attachments/assets/9b30962b-08cd-468e-9bb1-edd354fd0760" />
+  <br />
+  <strong>A cross-platform AI coding assistant for Termux, Linux, macOS, and Windows.</strong>
+</p>
 
 ![Release](https://img.shields.io/badge/release-v1.4.0-0ea5e9?style=flat-square)
 ![Python](https://img.shields.io/badge/python-3.8%2B-3776ab?style=flat-square)
 [![CI](https://github.com/muhdmunir961-byte/deepseek-code/actions/workflows/ci.yml/badge.svg)](https://github.com/muhdmunir961-byte/deepseek-code/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-22c55e?style=flat-square)](LICENSE)
-
-**A cross-platform AI coding assistant for Termux, Linux, macOS, and Windows.**
 
 The current product release is **v1.4.0**. The internal capability catalogue also uses generation labels (`v18`–`v30`); those labels describe module groups, not product releases. They are hidden from the normal startup and version output.
 
