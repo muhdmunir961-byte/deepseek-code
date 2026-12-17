@@ -1,4 +1,5 @@
 # DeepSeek Code
+         <img width="339" height="440" alt="622440" src="https://github.com/user-attachments/assets/9b30962b-08cd-468e-9bb1-edd354fd0760" />
 
 ![Release](https://img.shields.io/badge/release-v1.4.0-0ea5e9?style=flat-square)
 ![Python](https://img.shields.io/badge/python-3.8%2B-3776ab?style=flat-square)
