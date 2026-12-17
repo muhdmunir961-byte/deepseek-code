@@ -1,6 +1,10 @@
-# Changelog — AgentDeep (current release v1.1.0; module roadmap v18 → v30)
+# Changelog — AgentDeep (current release v1.2.0; module roadmap v18 → v30)
 
 All versions preserve backward compatibility with `agentdeep_v18` (`kit.py`, `core/approval.py`, `core/brief.py`, `core/auto_continue.py`, `core/providers/scraper.py`, `core/providers/openai_api.py`).
+
+## v1.2.0
+- Added project rules loading for `DEEPSEEK.md`, `AGENTS.md`, and `CLAUDE.md`.
+- Added an AST-based repository map, structured unittest runner, and non-destructive Git checkpoints.
 
 ## v1.1.0
 - Added an agentic tool-calling loop with approval gating and built-in tools.
