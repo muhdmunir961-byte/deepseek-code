@@ -28,9 +28,9 @@
 
                               **Cross-Platform AI Coding Agent for Termux, Linux, macOS, and Windows**
 
-            [Version](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fmuhdmunir961-byte%2Fdeepseek-code%2Freleases)
-      [CI Status](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fmuhdmunir961-byte%2Fdeepseek-code%2Factions%2Fworkflows%2Fci.yml)
-                                         [License](https://www.google.com/search?q=LICENSE)
+            [Version](https://github.com/muhdmunir961-byte/deepseek-code/releases)
+      [CI Status](https://github.com/muhdmunir961-byte/deepseek-code/actions/workflows/ci.yml)
+                                         [License](LICENSE)
 
 
 
@@ -167,12 +167,12 @@ deepseek-code/
 
 ## Documentation
 
-- [Architecture Overview](https://www.google.com/search?q=docs%2FARCHITECTURE.md)
-- [Audit Report](https://www.google.com/search?q=AUDIT_REPORT.md)
+- [Architecture Overview](docs/ARCHITECTURE.md)
+- [Audit Report](AUDIT_REPORT.md)
 - [Security Policy](SECURITY.md)
 - [Contributing Guide](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)
 
 ## License
 
-[MIT License](https://www.google.com/search?q=LICENSE)
+[MIT License](LICENSE)
