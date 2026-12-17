@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""Setup script for AgentDeep v18."""
+
+from setuptools import setup, find_packages
+
+setup(
+    name="agentdeep",
+    version="18.0.0",
+    description="AI Coding Agent for Termux",
+    author="AgentDeep Team",
+    packages=find_packages(),
+    install_requires=[
+        "rich>=13.0.0",
+        "prompt_toolkit>=3.0.0",
+        "websockets>=11.0.0",
+        "aiohttp>=3.8.0",
+    ],
+    entry_points={
+        "console_scripts": [
+            "agentdeep=kit:main",
+        ],
+    },
+)

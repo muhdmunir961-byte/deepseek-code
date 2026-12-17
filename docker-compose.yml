@@ -1,0 +1,10 @@
+services:
+  agentdeep:
+    build: .
+    container_name: agentdeep-v30
+    volumes:
+      - ./sessions:/app/sessions
+      - ./logs:/app/logs
+    environment:
+      - AGENTDEEP_LANG=ms
+      - DOCKER_CONTAINER=1
