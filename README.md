@@ -20,3 +20,4 @@ python3 kit.py
 
 ## Notes on Optional / Simulated Modules
 Modules from **v19–v30** provide clean, runnable pure-Python implementations and local simulators so the entire package works offline on Termux and standard Python 3.8+ without crashing on missing heavy SDKs (such as `qiskit`, `chromadb`, `neo4j`, or `fastapi`). Plug live API endpoints/SDKs into the provider and adapter classes when deploying to production.
+<img width="339" height="440" alt="image_c4f91512-9676-487c-98d7-2b0d7e0ccfae" src="https://github.com/user-attachments/assets/36368887-3abc-4755-85a9-4bf67f955ad1" />
