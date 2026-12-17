@@ -30,7 +30,7 @@ class DeepSeekScraper(BaseProvider):
             self._ensure_chrome()
             self._ready = True
             return True
-        except:
+        except Exception:
             self._ready = False
             return False
 
@@ -39,7 +39,7 @@ class DeepSeekScraper(BaseProvider):
         os.makedirs(self._profile, exist_ok=True)
         for p in ("SingletonLock", "SingletonSocket", "SingletonCookie"):
             try: Path(self._profile, p).unlink(missing_ok=True)
-            except: pass
+            except Exception: pass
 
         args = [
             "chromium-browser", f"--remote-debugging-port={self._port}",
@@ -62,7 +62,7 @@ class DeepSeekScraper(BaseProvider):
         try:
             with urllib.request.urlopen(f"http://127.0.0.1:{self._port}/json/version", timeout=1) as r:
                 return r.status == 200
-        except: return False
+        except Exception: return False
 
     def _get_ws(self):
         for _ in range(30):
@@ -75,7 +75,7 @@ class DeepSeekScraper(BaseProvider):
                         return t["webSocketDebuggerUrl"], t.get("id")
                 if pages:
                     return pages[0]["webSocketDebuggerUrl"], pages[0].get("id")
-            except: pass
+            except Exception: pass
             time.sleep(0.5)
         raise RuntimeError("NO_TAB")
 
@@ -295,7 +295,7 @@ class DeepSeekScraper(BaseProvider):
 
         try:
             url = await cdp.eval("location.href")
-        except:
+        except Exception:
             url = ""
 
         if "chat.deepseek.com" not in (url or ""):
@@ -376,7 +376,7 @@ class DeepSeekScraper(BaseProvider):
                 "cookies": r.get("cookies", []),
                 "localStorage": ls or "{}",
             }))
-        except: pass
+        except Exception: pass
 
     async def _load_session(self, cdp):
         try:
@@ -388,7 +388,7 @@ class DeepSeekScraper(BaseProvider):
             if data.get("localStorage"):
                 js = f"""(() => {{ const d = JSON.parse({json.dumps(data['localStorage'])}); for (const k in d) localStorage.setItem(k, d[k]); }})()"""
                 await cdp.eval(js)
-        except: pass
+        except Exception: pass
 
     async def health_check(self):
         chrome = self._is_up()
@@ -401,7 +401,7 @@ class DeepSeekScraper(BaseProvider):
                         if "deepseek.com" in t.get("url", ""):
                             login = True
                             break
-            except: pass
+            except Exception: pass
         return {"ready": self._ready, "chrome": chrome, "login": login}
 
     async def list_models(self):

@@ -24,7 +24,7 @@ class OpenAIProvider(BaseProvider):
             self._ready = True
             await self._fetch_models()
             return True
-        except:
+        except Exception:
             self._ready = False
             return False
 
@@ -43,7 +43,7 @@ class OpenAIProvider(BaseProvider):
                     self._models = [m.get("id", "") for m in data.get("data", []) if m.get("id")]
                     # Filter untuk model yang relevan
                     self._models = [m for m in self._models if any(k in m.lower() for k in ["deepseek", "gpt", "claude", "llama", "mistral", "gemini"])]
-        except:
+        except Exception:
             self._models = ["deepseek-chat", "deepseek-coder", "gpt-3.5-turbo", "gpt-4"]
 
     async def ask(self, prompt: str, **kw) -> AsyncGenerator[StreamChunk, None]:
@@ -91,7 +91,7 @@ class OpenAIProvider(BaseProvider):
                             if content:
                                 full_response += content
                                 yield StreamChunk(type="delta", content=content)
-                        except:
+                        except Exception:
                             continue
                 else:
                     data = await resp.json()

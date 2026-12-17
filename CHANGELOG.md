@@ -1,6 +1,10 @@
-# Changelog — AgentDeep (current release v1.3.0; module roadmap v18 → v30)
+# Changelog — AgentDeep (current release v1.4.0; module roadmap v18 → v30)
 
 All versions preserve backward compatibility with `agentdeep_v18` (`kit.py`, `core/approval.py`, `core/brief.py`, `core/auto_continue.py`, `core/providers/scraper.py`, `core/providers/openai_api.py`).
+
+## v1.4.0
+- Added provider-native tool response parsers, an LSP JSON-RPC client, hooks, and a `SKILL.md` loader.
+- Added hardening tests and documented the v1.4.0 upgrade.
 
 ## v1.3.0
 - Added the unified `AutonomyEngine` and provider-native tool schema builders for OpenAI, Anthropic, and Gemini.

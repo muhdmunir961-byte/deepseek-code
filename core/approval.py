@@ -170,7 +170,7 @@ class ApprovalManager:
         def _input():
             try:
                 result[0] = input(prompt)
-            except:
+            except Exception:
                 result[0] = None
 
         thread = threading.Thread(target=_input, daemon=True)
