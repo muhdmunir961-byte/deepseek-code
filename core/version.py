@@ -4,7 +4,7 @@
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional
 
-CURRENT_VERSION = "1.0.0"
+CURRENT_VERSION = "1.1.0"
 MIN_PYTHON = (3, 8)
 
 

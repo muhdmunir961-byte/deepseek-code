@@ -1,6 +1,11 @@
-# Changelog — AgentDeep (current release v1.0.0; module roadmap v18 → v30)
+# Changelog — AgentDeep (current release v1.1.0; module roadmap v18 → v30)
 
 All versions preserve backward compatibility with `agentdeep_v18` (`kit.py`, `core/approval.py`, `core/brief.py`, `core/auto_continue.py`, `core/providers/scraper.py`, `core/providers/openai_api.py`).
+
+## v1.1.0
+- Added an agentic tool-calling loop with approval gating and built-in tools.
+- Added safe unified-diff editing with dry-run previews and undo support.
+- Added an asynchronous MCP stdio client using JSON-RPC 2.0.
 
 ## v1.0.0
 - Established the official release version and fixed Python 3.9 annotations and Windows SQLite connection cleanup.
