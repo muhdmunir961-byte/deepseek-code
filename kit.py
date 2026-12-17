@@ -20,6 +20,12 @@ from core.approval import ApprovalManager, CommandRequest, RiskLevel, get_approv
 from core.brief import BriefManager, get_brief
 from core.auto_continue import AutoContinue, get_auto_continue
 from core.session import SessionManager, export_session
+from core.autonomy_engine import AutonomyEngine
+from core.agent_loop import ToolCall
+from core.intelligence.repo_map import build_repo_map
+from core.project_rules import load_project_rules
+from core.tools.git_checkpoint import create_checkpoint, diff_stat
+from core.tools.test_runner import run_unittest_suite
 
 # Providers (multi-model + real HTTP transport)
 from core.providers.base import BaseProvider, ProviderConfig
@@ -147,6 +153,7 @@ class State:
         self.rbac = RBACManager()
         self.audit = AuditLogger(Path("logs/audit.jsonl"))
         self.current_role: str = "admin"
+        self.autonomy: Optional[AutonomyEngine] = None
 
     def reset(self) -> None:
         self.messages = []
@@ -289,6 +296,98 @@ def cmd_enterprise(parts: List[str]) -> None:
         STATE.console.print(f"Role: {STATE.current_role} | deploy_allowed={can_deploy}")
 
 
+def get_autonomy_engine() -> AutonomyEngine:
+    """Return the workspace-bound engine used by the autonomous CLI commands."""
+    workspace = Path(STATE.cwd).resolve()
+    if STATE.autonomy is None or STATE.autonomy.workspace != workspace:
+        def _ask_provider(messages: List[Dict[str, str]]) -> str:
+            if not STATE.provider:
+                return "Error: no provider is initialized."
+            system_prompt = next(
+                (message["content"] for message in messages if message["role"] == "system"),
+                "",
+            )
+            conversation = "\n\n".join(
+                f"{message['role']}: {message['content']}"
+                for message in messages
+                if message["role"] != "system"
+            )
+
+            async def _collect() -> str:
+                chunks: List[str] = []
+                async for chunk in STATE.provider.ask(
+                    conversation,
+                    messages=messages,
+                    system=system_prompt,
+                    stream=False,
+                ):
+                    if chunk.type == "error":
+                        return f"Provider error: {chunk.content}"
+                    if chunk.type == "final":
+                        return chunk.content
+                    if chunk.type in ("delta", "content"):
+                        chunks.append(chunk.content)
+                return "".join(chunks)
+
+            return asyncio.run(_collect())
+
+        def _approve_tool(call: ToolCall) -> bool:
+            if call.name not in ("write", "edit", "undo"):
+                return True
+            request = CommandRequest(
+                command=f"{call.name} {json.dumps(call.arguments, ensure_ascii=False)}",
+                reason="AutonomyEngine file operation",
+                risk=RiskLevel.MEDIUM,
+                tool=call.name,
+                target=str(call.arguments.get("path", "")),
+            )
+            return STATE.approval.request_approval(request).approved
+
+        STATE.autonomy = AutonomyEngine(
+            llm_fn=_ask_provider,
+            workspace=workspace,
+            approval_fn=_approve_tool,
+        )
+    return STATE.autonomy
+
+
+def cmd_autonomy(parts: List[str]) -> None:
+    """Handle the v1.2 project helpers and v1.3 autonomous task command."""
+    name = parts[0].lower()
+    workspace = Path(STATE.cwd).resolve()
+    if name == "/rules":
+        rules = load_project_rules(workspace)
+        STATE.console.print(rules or "No project rule files found.")
+    elif name == "/map":
+        STATE.console.print(build_repo_map(workspace))
+    elif name == "/test":
+        result = run_unittest_suite(cwd=workspace)
+        status = "PASS" if result.passed else "FAIL"
+        STATE.console.print(f"[{status}] ran={result.ran_count} failures={', '.join(result.failures) or 'none'}")
+        STATE.console.print(result.output)
+    elif name == "/checkpoint":
+        label = " ".join(parts[1:]) or "deepseek-checkpoint"
+        result = create_checkpoint(label=label, cwd=workspace)
+        STATE.console.print(str(result.get("message", result)))
+    elif name == "/diff":
+        STATE.console.print(diff_stat(cwd=workspace) or "(no unstaged changes)")
+    elif name == "/undo":
+        if STATE.autonomy is None or STATE.autonomy.workspace != workspace:
+            STATE.console.print("Undo stack is empty.")
+        else:
+            STATE.console.print(str(STATE.autonomy.loop.editor.undo()["message"]))
+    elif name == "/loop":
+        task = " ".join(parts[1:]).strip()
+        if not task:
+            STATE.console.print("Usage: /loop <task>")
+            return
+        if not STATE.provider:
+            STATE.console.print("No provider initialized; cannot run an autonomous task.")
+            return
+        result = get_autonomy_engine().run_task(task)
+        STATE.console.print(result.final_answer)
+
+
 def show_config() -> None:
     cfg = STATE.cfg_mgr.config.to_dict()
     table = Table(title="Configuration")
@@ -331,6 +430,13 @@ def show_help() -> None:
         "- `/plugin [list|market]` — Manage plugins & marketplace\n"
         "- `/intelligence <file.py>` — Run LSP/AST/metrics/SAST\n"
         "- `/enterprise [status|role|audit]` — Enterprise RBAC & audit\n"
+        "- `/rules` — Show project rules\n"
+        "- `/map` — Build an AST repository map\n"
+        "- `/test` — Run the unittest suite\n"
+        "- `/checkpoint [label]` — Save a non-destructive Git checkpoint\n"
+        "- `/diff` — Show unstaged Git diff statistics\n"
+        "- `/undo` — Undo the most recent autonomous file edit\n"
+        "- `/loop <task>` — Run an autonomous coding task\n"
         "- `/platform` — Show detected platform info\n"
         "- `/version` — Show v18–v30 version roadmap\n"
         "- `/help` — Show this help"
@@ -387,6 +493,8 @@ def handle_command(cmd: str) -> bool:
         cmd_intelligence(parts)
     elif name == "/enterprise":
         cmd_enterprise(parts)
+    elif name in ("/rules", "/map", "/test", "/checkpoint", "/diff", "/undo", "/loop"):
+        cmd_autonomy(parts)
     elif name == "/platform":
         STATE.console.print(json.dumps(STATE.platform.to_dict(), indent=2))
     elif name == "/version":
