@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """vector.py — Pure-Python bag-of-words cosine similarity vector store."""
 
+from __future__ import annotations
+
 import math
 import re
 from collections import Counter

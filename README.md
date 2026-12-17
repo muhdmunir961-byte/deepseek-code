@@ -1,11 +1,11 @@
-# AgentDeep v18 → v30
+# AgentDeep v1.0.0
 
-Modular Python AI Coding Agent built directly on top of your uploaded `agentdeep_v18` codebase, expanded cleanly from **v18 (Foundation)** through **v30 (Singularity)** with **20 languages**, cross-platform detection (Termux, Linux, macOS, Windows/WSL, Docker/K8s, Cloud), and zero-dependency core tests.
+Official release **v1.0.0** of the modular Python AI Coding Agent, built directly on your `agentdeep_v18` codebase. Its feature roadmap spans **v18 (Foundation)** through **v30 (Singularity)**, with **20 languages**, cross-platform detection (Termux, Linux, macOS, Windows/WSL, Docker/K8s, Cloud), and zero-dependency core tests.
 
 ## Quick Start
 
 ```bash
-# Inspect version, platform, and full v18 → v30 roadmap (stdlib only)
+# Inspect release version, platform, and full v18 → v30 module roadmap (stdlib only)
 python3 cli.py --versions
 python3 cli.py --platform
 python3 cli.py --migrate-from 18

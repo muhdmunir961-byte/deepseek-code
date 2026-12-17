@@ -33,7 +33,7 @@ class TestAgentDeepV18ToV30(unittest.TestCase):
         set_language("ms")
 
     def test_v18_versions_and_platform(self):
-        self.assertEqual(get_version(), "30.0.0")
+        self.assertEqual(get_version(), "1.0.0")
         self.assertEqual([v.major for v in list_versions()], list(range(18, 31)))
         self.assertEqual(len(check_migration_path(18, 30)), 12)
         self.assertIn("os_name", detect_platform().to_dict())

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agentdeep"
-version = "30.0.0"
-description = "Cross-platform AI Coding Agent (v18 Foundation → v30 Singularity)"
+version = "1.0.0"
+description = "Cross-platform AI Coding Agent (v18 Foundation → v30 Singularity, release 1.0.0)"
 readme = "README.md"
 requires-python = ">=3.8"
 license = {text = "MIT"}

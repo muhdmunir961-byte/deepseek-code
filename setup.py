@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Setup script for AgentDeep v18."""
+"""Setup script for AgentDeep v1.0.0."""
 
 from setuptools import setup, find_packages
 
 setup(
     name="agentdeep",
-    version="18.0.0",
+    version="1.0.0",
     description="AI Coding Agent for Termux",
     author="AgentDeep Team",
     packages=find_packages(),

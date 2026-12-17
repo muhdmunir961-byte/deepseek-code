@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """mcp.py — Minimal JSON-RPC 2.0 Model Context Protocol (MCP) server router."""
 
+from __future__ import annotations
+
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict
 

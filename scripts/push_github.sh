@@ -3,7 +3,7 @@ set -euo pipefail
 
 REPO_URL="${1:-}"
 BRANCH="${2:-main}"
-VERSION_TAG="${3:-v30.0.0}"
+VERSION_TAG="${3:-v1.0.0}"
 
 if [[ -z "$REPO_URL" ]]; then
   echo "Usage: bash scripts/push_github.sh <github-repo-url> [branch] [tag]"

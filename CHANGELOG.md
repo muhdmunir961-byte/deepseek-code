@@ -1,6 +1,9 @@
-# Changelog — AgentDeep (v18 → v30)
+# Changelog — AgentDeep (current release v1.0.0; module roadmap v18 → v30)
 
 All versions preserve backward compatibility with `agentdeep_v18` (`kit.py`, `core/approval.py`, `core/brief.py`, `core/auto_continue.py`, `core/providers/scraper.py`, `core/providers/openai_api.py`).
+
+## v1.0.0
+- Established the official release version and fixed Python 3.9 annotations and Windows SQLite connection cleanup.
 
 ## v30.0.0 — Singularity
 - Added `core/singularity/` (`agi.py`, `consciousness.py`, `transhumanism.py`) with bounded recursive goal planning, Global Workspace simulation, and alignment safety guardrails.

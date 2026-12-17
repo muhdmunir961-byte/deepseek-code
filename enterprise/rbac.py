@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """rbac.py — Role-Based Access Control (RBAC) policy checker."""
 
+from __future__ import annotations
+
 from typing import Dict, Set
 
 DEFAULT_ROLES: Dict[str, Set[str]] = {

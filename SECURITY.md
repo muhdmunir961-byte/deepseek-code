@@ -4,10 +4,8 @@
 
 | Version | Supported |
 | --- | --- |
-| 30.x | Yes |
-| 29.x | Yes |
-| 28.x | Yes |
-| < 28.0 | No |
+| 1.0.x | Yes |
+| < 1.0.0 | No |
 
 ## Reporting a Vulnerability
 

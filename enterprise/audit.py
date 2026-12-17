@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """audit.py — Append-only JSONL audit logger."""
 
+from __future__ import annotations
+
 import json
 import time
 from pathlib import Path
