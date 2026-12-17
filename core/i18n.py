@@ -28,7 +28,7 @@ LANGS: Dict[str, str] = {
 
 STRINGS: Dict[str, Dict[str, str]] = {
     "ms": {
-        "welcome": "🐋 AgentDeep v30",
+        "welcome": "🐋 AgentDeep v1.4.0",
         "select_mode": "Pilih mode:",
         "mode_scrape": "🔍 Scraping — DeepSeek Web (Percuma)",
         "mode_api": "⚡ API — DeepSeek Official",
@@ -75,7 +75,7 @@ STRINGS: Dict[str, Dict[str, str]] = {
         "no_tools": "Tiada alat diperlukan"
     },
     "en": {
-        "welcome": "🐋 AgentDeep v30",
+        "welcome": "🐋 AgentDeep v1.4.0",
         "select_mode": "Select mode:",
         "mode_scrape": "🔍 Scraping — DeepSeek Web (Free)",
         "mode_api": "⚡ API — DeepSeek Official",
@@ -122,7 +122,7 @@ STRINGS: Dict[str, Dict[str, str]] = {
         "no_tools": "No tools needed"
     },
     "id": {
-        "welcome": "🐋 AgentDeep v30",
+        "welcome": "🐋 AgentDeep v1.4.0",
         "select_mode": "Pilih mode:",
         "mode_scrape": "🔍 Scraping — DeepSeek Web (Gratis)",
         "mode_api": "⚡ API — DeepSeek Official",
@@ -169,7 +169,7 @@ STRINGS: Dict[str, Dict[str, str]] = {
         "no_tools": "Tidak ada alat diperlukan"
     },
     "es": {
-        "welcome": "🐋 AgentDeep v30",
+        "welcome": "🐋 AgentDeep v1.4.0",
         "select_mode": "Seleccionar modo:",
         "mode_scrape": "🔍 Scraping — DeepSeek Web (Gratis)",
         "mode_api": "⚡ API — DeepSeek Oficial",
@@ -216,7 +216,7 @@ STRINGS: Dict[str, Dict[str, str]] = {
         "no_tools": "No se requieren herramientas"
     },
     "zh": {
-        "welcome": "🐋 AgentDeep v30",
+        "welcome": "🐋 AgentDeep v1.4.0",
         "select_mode": "选择模式：",
         "mode_scrape": "🔍 抓取 — DeepSeek Web（免费）",
         "mode_api": "⚡ API — DeepSeek 官方",
@@ -263,7 +263,7 @@ STRINGS: Dict[str, Dict[str, str]] = {
         "no_tools": "无需工具"
     },
     "ar": {
-        "welcome": "🐋 AgentDeep v30",
+        "welcome": "🐋 AgentDeep v1.4.0",
         "select_mode": "اختر الوضع:",
         "mode_scrape": "🔍 كشط — DeepSeek Web (مجاني)",
         "mode_api": "⚡ API — DeepSeek الرسمي",
@@ -310,7 +310,7 @@ STRINGS: Dict[str, Dict[str, str]] = {
         "no_tools": "لا حاجة لأدوات"
     },
     "ja": {
-        "welcome": "🐋 AgentDeep v30",
+        "welcome": "🐋 AgentDeep v1.4.0",
         "select_mode": "モードを選択:",
         "mode_scrape": "🔍 スクレイピング — DeepSeek Web（無料）",
         "mode_api": "⚡ API — DeepSeek 公式",
@@ -357,7 +357,7 @@ STRINGS: Dict[str, Dict[str, str]] = {
         "no_tools": "ツール不要"
     },
     "ko": {
-        "welcome": "🐋 AgentDeep v30",
+        "welcome": "🐋 AgentDeep v1.4.0",
         "select_mode": "모드 선택:",
         "mode_scrape": "🔍 스크래핑 — DeepSeek Web (무료)",
         "mode_api": "⚡ API — DeepSeek 공식",
@@ -404,7 +404,7 @@ STRINGS: Dict[str, Dict[str, str]] = {
         "no_tools": "도구 불필요"
     },
     "pt": {
-        "welcome": "🐋 AgentDeep v30",
+        "welcome": "🐋 AgentDeep v1.4.0",
         "select_mode": "Selecione o modo:",
         "mode_scrape": "🔍 Scraping — DeepSeek Web (Grátis)",
         "mode_api": "⚡ API — DeepSeek Oficial",
@@ -451,7 +451,7 @@ STRINGS: Dict[str, Dict[str, str]] = {
         "no_tools": "Nenhuma ferramenta necessária"
     },
     "fr": {
-        "welcome": "🐋 AgentDeep v30",
+        "welcome": "🐋 AgentDeep v1.4.0",
         "select_mode": "Sélectionner le mode :",
         "mode_scrape": "🔍 Scraping — DeepSeek Web (Gratuit)",
         "mode_api": "⚡ API — DeepSeek Officiel",
@@ -498,7 +498,7 @@ STRINGS: Dict[str, Dict[str, str]] = {
         "no_tools": "Aucun outil requis"
     },
     "de": {
-        "welcome": "🐋 AgentDeep v30",
+        "welcome": "🐋 AgentDeep v1.4.0",
         "select_mode": "Modus wählen:",
         "mode_scrape": "🔍 Scraping — DeepSeek Web (Kostenlos)",
         "mode_api": "⚡ API — DeepSeek Offiziell",
@@ -545,7 +545,7 @@ STRINGS: Dict[str, Dict[str, str]] = {
         "no_tools": "Keine Werkzeuge nötig"
     },
     "ru": {
-        "welcome": "🐋 AgentDeep v30",
+        "welcome": "🐋 AgentDeep v1.4.0",
         "select_mode": "Выберите режим:",
         "mode_scrape": "🔍 Скрапинг — DeepSeek Web (Бесплатно)",
         "mode_api": "⚡ API — Официальный DeepSeek",
@@ -592,7 +592,7 @@ STRINGS: Dict[str, Dict[str, str]] = {
         "no_tools": "Инструменты не нужны"
     },
     "hi": {
-        "welcome": "🐋 AgentDeep v30",
+        "welcome": "🐋 AgentDeep v1.4.0",
         "select_mode": "मोड चुनें:",
         "mode_scrape": "🔍 स्क्रैपिंग — DeepSeek Web (निःशुल्क)",
         "mode_api": "⚡ API — DeepSeek आधिकारिक",
@@ -639,7 +639,7 @@ STRINGS: Dict[str, Dict[str, str]] = {
         "no_tools": "कोई टूल आवश्यक नहीं"
     },
     "th": {
-        "welcome": "🐋 AgentDeep v30",
+        "welcome": "🐋 AgentDeep v1.4.0",
         "select_mode": "เลือกโหมด:",
         "mode_scrape": "🔍 สแครปปิ้ง — DeepSeek Web (ฟรี)",
         "mode_api": "⚡ API — DeepSeek ทางการ",
@@ -686,7 +686,7 @@ STRINGS: Dict[str, Dict[str, str]] = {
         "no_tools": "ไม่ต้องใช้เครื่องมือ"
     },
     "vi": {
-        "welcome": "🐋 AgentDeep v30",
+        "welcome": "🐋 AgentDeep v1.4.0",
         "select_mode": "Chọn chế độ:",
         "mode_scrape": "🔍 Scraping — DeepSeek Web (Miễn phí)",
         "mode_api": "⚡ API — DeepSeek Chính thức",
@@ -733,7 +733,7 @@ STRINGS: Dict[str, Dict[str, str]] = {
         "no_tools": "Không cần công cụ"
     },
     "it": {
-        "welcome": "🐋 AgentDeep v30",
+        "welcome": "🐋 AgentDeep v1.4.0",
         "select_mode": "Seleziona modalità:",
         "mode_scrape": "🔍 Scraping — DeepSeek Web (Gratis)",
         "mode_api": "⚡ API — DeepSeek Ufficiale",
@@ -780,7 +780,7 @@ STRINGS: Dict[str, Dict[str, str]] = {
         "no_tools": "Nessuno strumento richiesto"
     },
     "tr": {
-        "welcome": "🐋 AgentDeep v30",
+        "welcome": "🐋 AgentDeep v1.4.0",
         "select_mode": "Mod seçin:",
         "mode_scrape": "🔍 Scraping — DeepSeek Web (Ücretsiz)",
         "mode_api": "⚡ API — DeepSeek Resmi",
@@ -827,7 +827,7 @@ STRINGS: Dict[str, Dict[str, str]] = {
         "no_tools": "Araç gerekmiyor"
     },
     "nl": {
-        "welcome": "🐋 AgentDeep v30",
+        "welcome": "🐋 AgentDeep v1.4.0",
         "select_mode": "Kies modus:",
         "mode_scrape": "🔍 Scraping — DeepSeek Web (Gratis)",
         "mode_api": "⚡ API — DeepSeek Officieel",
@@ -874,7 +874,7 @@ STRINGS: Dict[str, Dict[str, str]] = {
         "no_tools": "Geen tools nodig"
     },
     "pl": {
-        "welcome": "🐋 AgentDeep v30",
+        "welcome": "🐋 AgentDeep v1.4.0",
         "select_mode": "Wybierz tryb:",
         "mode_scrape": "🔍 Scraping — DeepSeek Web (Darmowy)",
         "mode_api": "⚡ API — Oficjalne DeepSeek",
@@ -921,7 +921,7 @@ STRINGS: Dict[str, Dict[str, str]] = {
         "no_tools": "Brak potrzebnych narzędzi"
     },
     "sv": {
-        "welcome": "🐋 AgentDeep v30",
+        "welcome": "🐋 AgentDeep v1.4.0",
         "select_mode": "Välj läge:",
         "mode_scrape": "🔍 Scraping — DeepSeek Web (Gratis)",
         "mode_api": "⚡ API — DeepSeek Officiell",

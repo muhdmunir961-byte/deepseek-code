@@ -1,178 +1,128 @@
+# DeepSeek Code
 
-<div align="center">
+![Release](https://img.shields.io/badge/release-v1.4.0-0ea5e9?style=flat-square)
+![Python](https://img.shields.io/badge/python-3.8%2B-3776ab?style=flat-square)
+[![CI](https://github.com/muhdmunir961-byte/deepseek-code/actions/workflows/ci.yml/badge.svg)](https://github.com/muhdmunir961-byte/deepseek-code/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-22c55e?style=flat-square)](LICENSE)
 
-<img width="339" height="440" alt="DeepSeek Code" src="https://github.com/user-attachments/assets/431b82f0-0a8a-498e-9975-0b606d2b5bf2" />
+**A cross-platform AI coding assistant for Termux, Linux, macOS, and Windows.**
 
-<h1>DeepSeek Code v1.0.0</h1>
+The current product release is **v1.4.0**. The internal capability catalogue also uses generation labels (`v18`–`v30`); those labels describe module groups, not product releases. They are hidden from the normal startup and version output.
 
-<p><strong>Cross-Platform AI Coding Agent for Termux, Linux, macOS, and Windows</strong></p>
+## What it does
 
-<p>
-  <a href="https://github.com/muhdmunir961-byte/deepseek-code/releases"><img src="https://img.shields.io/badge/version-v1.0.0-38bdf8?style=flat-square" alt="Version" /></a>
-  <a href="https://github.com/muhdmunir961-byte/deepseek-code/actions/workflows/ci.yml"><img src="https://github.com/muhdmunir961-byte/deepseek-code/actions/workflows/ci.yml/badge.svg?style=flat-square" alt="CI Status" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22c55e?style=flat-square" alt="License" /></a>
-  <img src="https://img.shields.io/badge/python-3.9%2B-3b82f6?style=flat-square" alt="Python 3.9+" />
-  <img src="https://img.shields.io/badge/languages-20%20i18n-a855f7?style=flat-square" alt="20 Languages" />
-</p>
+- **Chat with your preferred provider:** DeepSeek Web, OpenAI-compatible APIs, Anthropic, Google Gemini, or a local Ollama server.
+- **Work with code:** project rules, repository maps, AST and LSP diagnostics, refactoring helpers, metrics, and security scanning.
+- **Use agent workflows:** multi-agent roles, approval-gated tools, autonomous edit/test loops, Git checkpoints, and undo for the latest autonomous edit.
+- **Keep work available:** persistent SQLite sessions, search/export, memory and retrieval utilities, plugins, and MCP support.
+- **Extend the app:** provider-native tool-response parsers, a stdio LSP JSON-RPC client, lifecycle hooks, and a `SKILL.md` discovery/loader API.
+- **Use the interface in 20 languages.**
 
-<p>
-  <a href="#quick-start">Quick Start</a> •
-  <a href="#features">Features</a> •
-  <a href="#commands">Commands</a> •
-  <a href="#supported-providers">Providers</a> •
-  <a href="#architecture">Architecture</a> •
-  <a href="#documentation">Docs</a>
-</p>
+The v1.4 extension APIs are building blocks: for example, the LSP client requires a language-server command, hooks run when the host registers and emits them, and no sample `SKILL.md` files ship in `skills/` by default.
 
-</div>
+## Install and run
 
-                              **Cross-Platform AI Coding Agent for Termux, Linux, macOS, and Windows**
-
-            [Version](https://github.com/muhdmunir961-byte/deepseek-code/releases)
-      [CI Status](https://github.com/muhdmunir961-byte/deepseek-code/actions/workflows/ci.yml)
-                                         [License](LICENSE)
-
-
-
-
-[Quick Start](#quick-start) • [Features](#features) • [Commands](#commands) • [Providers](#supported-providers) • [Architecture](#architecture) • [Docs](#documentation)
-
----
-
-## Features
-
-- **Multi-Provider Streaming** — DeepSeek Web scraping, OpenAI-compatible APIs, Anthropic (Claude), Google Gemini, and local LLMs via Ollama (`aiohttp` async SSE/NDJSON with retries and timeouts).
-- **20 Languages (900 translations)** — `ms`, `en`, `id`, `es`, `zh`, `ar`, `ja`, `ko`, `pt`, `fr`, `de`, `ru`, `hi`, `th`, `vi`, `it`, `tr`, `nl`, `pl`, `sv`.
-- **SQLite Session Persistence** — Save, search, list, and export conversations as `JSON`, `Markdown`, or `HTML`.
-- **Code Intelligence** — Python AST parsing, LSP diagnostics, refactoring helpers, cyclomatic complexity metrics, and SAST security scanning.
-- **Multi-Agent Orchestration** — Built-in `architect`, `coder`, `reviewer`, `tester`, and `documenter` roles.
-- **Memory & RAG** — Short-term sliding window memory, persistent SQLite long-term memory, pure-Python cosine vector store, knowledge graph, and RAG prompt builder.
-- **Plugins & MCP** — Dynamic plugin manager, marketplace catalog, restricted expression sandbox, and JSON-RPC 2.0 MCP router.
-- **Enterprise Utilities** — PBKDF2-HMAC-SHA256 hashing, HMAC-signed tokens, RBAC policy checks, append-only JSONL audit logging, and compliance checklist evaluators.
-- **Cross-Platform Detection** — Automatic detection for Termux, WSL, Linux distros, macOS, Windows, Docker, Kubernetes, and cloud providers.
-
-## Quick Start
-
-### Termux (Android)
-
-```bash
-pkg update && pkg upgrade -y
-pkg install python python-pip git -y
-# Optional: required for DeepSeek Web scraping mode only
-pkg install chromium -y
-
-git clone https://github.com/muhdmunir961-byte/deepseek-code.git
-cd deepseek-code
-pip install -r requirements.txt
-python3 kit.py
-```
-
-### Linux (Ubuntu / Debian / Fedora / Arch)
+### Linux, macOS, and Termux
 
 ```bash
 git clone https://github.com/muhdmunir961-byte/deepseek-code.git
 cd deepseek-code
-python3 -m pip install -r requirements.txt
-python3 kit.py
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install .
+agentdeep
 ```
 
-### macOS (Intel & Apple Silicon)
-
-```bash
-git clone https://github.com/muhdmunir961-byte/deepseek-code.git
-cd deepseek-code
-python3 -m pip install -r requirements.txt
-python3 kit.py
-```
-
-### Windows (PowerShell / CMD)
+### Windows (PowerShell)
 
 ```powershell
 git clone https://github.com/muhdmunir961-byte/deepseek-code.git
 cd deepseek-code
-py -m pip install -r requirements.txt
-py kit.py
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+py -m pip install .
+agentdeep
 ```
 
-> On **Windows (WSL)**, use the Linux commands (`python3`).
+To run directly from a source checkout instead of installing the package, install `requirements.txt` and start `python3 kit.py` (Windows: `py kit.py`). DeepSeek Web scraping mode may additionally require Chromium; API and local provider modes do not.
 
-### Docker
+The package metadata declares Python **3.8+**. CI currently exercises Python 3.9–3.12.
+
+## Interactive commands
+
+Start the app with `agentdeep` or `python3 kit.py`, then use:
+
+| Command | Purpose |
+| --- | --- |
+| `/mode <scrape\|api\|anthropic\|gemini\|local>` | Select a provider |
+| `/session [list\|new\|export]` | Manage saved conversations |
+| `/agent <role> <task>` | Run a task with a specialized agent |
+| `/memory [list\|save\|recall\|search]` | Manage stored memory |
+| `/plugin [list\|market]` | List plugins or browse the catalog |
+| `/intelligence <file.py>` | Inspect a Python file |
+| `/rules` and `/map` | Read project rules and build a repository map |
+| `/test` | Run the repository's unittest suite |
+| `/checkpoint [label]`, `/diff`, `/undo` | Checkpoint, inspect changes, or undo the latest autonomous edit |
+| `/loop <task>` | Run an autonomous coding workflow |
+| `/version`, `/platform`, `/help` | Show the current release, platform, or help |
+
+Use `/help` in the app for the full command list.
+
+## Provider modes
+
+| Mode | Provider |
+| --- | --- |
+| `scrape` | DeepSeek Web session |
+| `api` | DeepSeek and other OpenAI-compatible APIs |
+| `anthropic` | Anthropic Messages API |
+| `gemini` | Google Gemini API |
+| `local` | Ollama-compatible local server |
+
+Configure credentials and provider settings in the app configuration. Never commit API keys or local configuration files.
+
+## Command-line utilities
 
 ```bash
-docker compose up --build
+python3 cli.py --version      # Print the current product release
+python3 cli.py --platform     # Print detected platform details
+python3 cli.py --versions     # Explicitly list internal capability generations
+python3 cli.py --lang ms      # Select the display language
 ```
 
-### Zero-Dependency Commands (Stdlib Only)
+`--versions` is an internal architecture catalogue, not a list of historical product releases. The ordinary CLI output and `/version` show only the current product release.
+
+## Development
 
 ```bash
-python3 cli.py --version
-python3 cli.py --platform
-python3 cli.py --versions
+python3 -m pip install -r requirements.txt
+python3 -m compileall -q .
 python3 -m unittest discover -s tests -v
 ```
 
-> On Windows without `python3`, replace `python3` with `py`.
-
-## Commands
-
-| Command | Description |
-| :--- | :--- |
-| `/mode <scrape\|api\|anthropic\|gemini\|local>` | Switch active provider mode |
-| `/session [list\|new\|export]` | Manage SQLite chat sessions |
-| `/agent <role> <task>` | Dispatch a multi-agent task |
-| `/memory [list\|save\|recall\|search]` | Manage long-term memory & vector search |
-| `/plugin [list\|market]` | View plugins & marketplace catalog |
-| `/intelligence <file.py>` | Run diagnostics, AST symbols, metrics & SAST |
-| `/enterprise [status\|role\|audit]` | Check RBAC role and audit log |
-| `/platform` | Show detected runtime platform |
-| `/version` | Show current version & roadmap |
-| `/help` | List all available commands |
-
-## Supported Providers
-
-| Provider | Mode | Default Model | Env Variable |
-| :--- | :--- | :--- | :--- |
-| DeepSeek Web | `scrape` | `deepseek-chat` | — (free web session) |
-| DeepSeek / OpenAI-compatible | `api` | `deepseek-chat` | `DEEPSEEK_API_KEY` / `AGENTDEEP_API_KEY` |
-| Anthropic (Claude) | `anthropic` | `claude-3-sonnet-20240229` | `AGENTDEEP_API_KEY` |
-| Google Gemini | `gemini` | `gemini-2.5-flash` | `AGENTDEEP_API_KEY` |
-| Ollama (Local) | `local` | `codellama` | — (`http://localhost:11434`) |
-
-## Architecture
+## Project layout
 
 ```text
-deepseek-code/
-├── kit.py                 # Interactive CLI (all subsystems wired)
-├── cli.py                 # Zero-dependency inspection CLI
-├── core/
-│   ├── i18n.py            # 20 languages x 45 keys (900 translations)
-│   ├── version.py         # Version & roadmap registry
-│   ├── platform.py        # Termux / Linux / macOS / Windows / Cloud detection
-│   ├── providers/         # DeepSeek, OpenAI, Anthropic, Gemini, Ollama, Router
-│   ├── session/           # SQLite persistence, search, export
-│   ├── intelligence/      # LSP, AST, refactor, metrics, SAST, completion
-│   ├── agents/            # Orchestrator + specialized agent roles
-│   ├── memory/            # Short/long-term, vector store, knowledge graph, RAG
-│   ├── plugins/           # Loader, manager, sandbox, marketplace, MCP
-│   └── tools/             # Filesystem, shell, git, search, docker, k8s, db
-├── web/                   # Dashboard HTML, REST route definitions, WebSocket hub
-├── enterprise/            # Auth (PBKDF2/HMAC), RBAC, audit, compliance, K8s
-├── tests/                 # Unit test suite
-└── docs/                  # Architecture docs
+kit.py                         Interactive assistant
+cli.py                         Version and platform utilities
+core/providers/                Provider adapters
+core/agent_loop.py             Approval-gated tool loop
+core/autonomy_engine.py        Rules, planning, edits, tests, and checkpoints
+core/intelligence/             AST/LSP tools and code analysis
+core/tool_response_parser.py   Native provider tool-call parsers
+core/intelligence/lsp_jsonrpc.py  Async stdio LSP transport
+core/hooks.py                  Lifecycle hook manager
+core/skills_loader.py          SKILL.md discovery and loading
+core/agents/                   Specialized agent roles
+core/memory/                   Session memory, vectors, graph, and RAG
+core/plugins/                  Plugins and MCP support
+enterprise/                    Auth, RBAC, audit, and compliance helpers
+web/                           Dashboard and API helpers
+skills/                        Optional user-provided SKILL.md files
+tests/                         Unit tests
 ```
 
-## Optional / Simulated Modules
-
-    Extension packages (`core/autonomous`, `core/creative`, `core/research`, `core/quantum`, `core/space`, `core/singularity`) ship as lightweight pure-Python implementations and local simulators so everything runs offline on Termux and standard Python 3.9+ without crashing on heavy optional SDKs (`qiskit`, `chromadb`, `neo4j`, or `fastapi`).
-
-## Documentation
-
-- [Architecture Overview](docs/ARCHITECTURE.md)
-- [Audit Report](AUDIT_REPORT.md)
-- [Security Policy](SECURITY.md)
-- [Contributing Guide](CONTRIBUTING.md)
-- [Changelog](CHANGELOG.md)
+For details, see the [architecture guide](docs/ARCHITECTURE.md), [upgrade guide](MIGRATION.md), [release notes](CHANGELOG.md), [security policy](SECURITY.md), and [contributing guide](CONTRIBUTING.md).
 
 ## License
 
-[MIT License](LICENSE)
+[MIT](LICENSE)

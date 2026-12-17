@@ -3,11 +3,15 @@ from __future__ import annotations
 """test_v140_hardening.py — Tests for native tool response parsers, LSP JSON-RPC, hooks, and SKILL.md loader."""
 
 import asyncio
+import contextlib
+import io
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
+import cli
 from core.hooks import HookManager
 from core.intelligence.lsp_jsonrpc import LSPJsonRpcClient, encode_lsp_message
 from core.skills_loader import load_skills
@@ -20,6 +24,13 @@ from core.tool_response_parser import (
 
 
 class TestV140Hardening(unittest.TestCase):
+    def test_default_cli_shows_current_release_not_generation_history(self) -> None:
+        output = io.StringIO()
+        with patch("sys.argv", ["cli.py"]), contextlib.redirect_stdout(output):
+            self.assertEqual(cli.main(), 0)
+        self.assertIn("AgentDeep v1.4.0", output.getvalue())
+        self.assertNotIn("v18 [Foundation]", output.getvalue())
+
     def test_native_tool_response_parsers(self) -> None:
         oai = {
             "choices": [{

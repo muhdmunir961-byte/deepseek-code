@@ -1,15 +1,29 @@
-# AgentDeep v18 → v30 Architecture
+# Architecture
 
-- `core/` — v18 core (i18n 20 languages, version, platform, config, logger, providers, approval, brief, auto_continue, session, tools)
-- `core/intelligence/` — v19 LSP, AST, refactor, metrics, SAST, completion
-- `core/agents/` — v20 orchestrator + specialized roles
-- `core/memory/` — v21 short-term, long-term SQLite, pure-Python vector store, knowledge graph, RAG
-- `core/plugins/` — v22 plugin loader, manager, restricted sandbox, marketplace, MCP router
-- `web/` — v23 REST route definitions, dashboard HTML, WebSocket pub/sub hub
-- `enterprise/` — v24 auth (PBKDF2/HMAC), RBAC, append-only audit, compliance checks, K8s manifest
-- `core/autonomous/` — v25 self-healing diagnostics, optimizer hints, NLP planner
-- `core/creative/` — v26 design token extraction, media spec, release notes, ASCII viz
-- `core/research/` — v27 arXiv URL builder, descriptive stats, Pearson correlation, citations
-- `core/quantum/` — v28 Hadamard transform, Bell probabilities, simulated annealing
-- `core/space/` — v29 light-time delay, DTN queue, Hohmann delta-v, ECLSS monitor
-- `core/singularity/` — v30 recursive goal planner, Global Workspace sim, alignment guardrails
+The current product release is **AgentDeep v1.4.0**. Product release numbers are separate from the internal capability-generation catalogue (`v18`–`v30`); the latter is for compatibility and module grouping, not a second release history.
+
+## Application
+
+- `kit.py` starts the interactive assistant and dispatches slash commands.
+- `cli.py` provides current-version, platform, language, and optional capability-catalogue output.
+- `core/providers/` adapts DeepSeek Web, OpenAI-compatible APIs, Anthropic, Gemini, and Ollama.
+- `core/agent_loop.py` runs approval-gated tool calls; `core/autonomy_engine.py` connects project rules, repository maps, edits, tests, and Git checkpoints.
+- `core/session/` stores conversations in SQLite and supports searching and exporting them.
+- `core/i18n.py`, `core/config.py`, `core/platform.py`, and `core/logger.py` provide shared runtime services.
+
+## Code and extension modules
+
+- `core/intelligence/` contains AST, LSP, refactoring, metrics, security, and completion helpers. `lsp_jsonrpc.py` provides an async stdio transport for an externally installed language server.
+- `core/tool_schemas.py` builds provider tool schemas; `core/tool_response_parser.py` converts native provider responses into the agent's tool-call representation.
+- `core/hooks.py` provides a generic lifecycle callback registry. The host must register callbacks and emit events.
+- `core/skills_loader.py` discovers `SKILL.md` files, by default under `skills/`. The repository ships no sample skill files.
+- `core/agents/`, `core/memory/`, and `core/plugins/` provide specialized roles, memory/RAG helpers, plugin management, and MCP support.
+
+## Supporting packages
+
+- `enterprise/` contains authentication, RBAC, audit, compliance, and deployment helpers.
+- `web/` contains framework-agnostic API routes, dashboard rendering, and WebSocket helpers.
+- `core/autonomous/`, `core/creative/`, `core/research/`, `core/quantum/`, `core/space/`, and `core/singularity/` provide focused pure-Python utilities and simulations.
+- `tests/` exercises the application modules; CI runs compilation and unittest checks on Linux, macOS, and Windows.
+
+These packages expose Python APIs; their presence does not mean every helper is automatically activated by the interactive CLI.

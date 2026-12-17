@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""version.py — AgentDeep version registry (v18 → v30)."""
+"""AgentDeep release version and internal capability-generation registry."""
 
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional

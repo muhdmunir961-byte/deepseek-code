@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""kit.py v30 — Integrated AgentDeep CLI wiring v18–v30 modules, 20 languages, and multi-provider routing."""
+"""Interactive AgentDeep application entry point."""
 
 import asyncio
 import json
@@ -42,7 +42,7 @@ from core.providers.gemini import GeminiProvider
 from core.providers.local import LocalOllamaProvider
 from core.providers.router import ProviderRouter
 
-# v19–v30 subsystems
+# Integrated capability modules
 from core.intelligence import LSPClient, ASTParser, compute_code_metrics, scan_security_issues
 from core.agents import AgentOrchestrator, AgentTask
 from core.memory import ShortTermMemory, LongTermMemory, VectorStore, RAGPipeline
@@ -116,7 +116,7 @@ except ImportError:
 # ==================== STATE & SUBSYSTEMS ====================
 
 class State:
-    """Central runtime state holding all integrated v18–v30 subsystems."""
+    """Central runtime state for the interactive assistant."""
 
     def __init__(self) -> None:
         self.cfg_mgr = ConfigManager()
@@ -438,7 +438,7 @@ def show_help() -> None:
         "- `/undo` — Undo the most recent autonomous file edit\n"
         "- `/loop <task>` — Run an autonomous coding task\n"
         "- `/platform` — Show detected platform info\n"
-        "- `/version` — Show v18–v30 version roadmap\n"
+        "- `/version` — Show the current AgentDeep release version\n"
         "- `/help` — Show this help"
     )
     STATE.console.print(Markdown(help_text))
@@ -498,7 +498,7 @@ def handle_command(cmd: str) -> bool:
     elif name == "/platform":
         STATE.console.print(json.dumps(STATE.platform.to_dict(), indent=2))
     elif name == "/version":
-        STATE.console.print(f"AgentDeep {get_version()} ({len(list_versions())} releases: v18–v30)")
+        STATE.console.print(f"AgentDeep {get_version()}")
     elif name == "/help":
         show_help()
     else:

@@ -1,4 +1,4 @@
-"""AgentDeep Core (v18 → v30)."""
+"""Core components for AgentDeep."""
 from .version import CURRENT_VERSION, get_version, list_versions
 from .platform import detect_platform
 from .i18n import LANGS, t, set_language, get_lang
